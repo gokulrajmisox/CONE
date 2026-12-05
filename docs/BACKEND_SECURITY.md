@@ -1,0 +1,9 @@
+# Backend security
+
+Dashboard and installation credentials have separate prefixes, privileges, and storage hashes. The backend generates high-entropy bearer tokens, returns installation credentials once, and checks active workspace membership or agent installation on protected requests. The bootstrap command provisions the initial dashboard account. A production identity provider and automated dashboard token rotation are outside this phase.
+
+Versioned Pydantic models forbid unknown telemetry fields. The API stores only allowed identifiers, enumerated states and numeric measurements. The uploader applies the same schema before transmitting. Inputs may still contain deliberately misrepresented values in otherwise valid fields, so enrollment and local state-directory access must remain restricted. Request validation responses omit submitted values. Database parameter logging is hidden. Tokens, connection strings, raw prompts, raw source and unrestricted tool output belong outside telemetry and logs.
+
+Run the remote service behind TLS. Use certificate-validated PostgreSQL connections remotely and store credentials in an authorized secret manager. CORS is disabled unless explicit origins are configured. This phase uses authorization headers without cookies, so cookie-driven CSRF does not apply. The process-local IP limiter permits 600 requests per minute per address. Configure reverse proxy identity handling and connection limits explicitly for deployment.
+
+The Codex native sandbox stays active. Patch enforcement was exercised in MXC on Windows. Hosted tools, opaque MCP arguments, interactive continuation, untrusted hooks, and fail-open behavior retain the Day 1 limits. Connection status does not establish protection, and approval observations cannot authorize a native action.

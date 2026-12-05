@@ -1,0 +1,17 @@
+{
+  "name": "flowgrid-agentguard",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0",
+  "engines": { "node": ">=24.19.0" },
+  "scripts": {
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "node --disable-warning=ExperimentalWarning --test ../tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/canary.ts\"",
+            "commandWindows": "node \"$env:PLUGIN_ROOT/hooks/canary.ts\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/canary.ts\"",
+            "commandWindows": "node \"$env:PLUGIN_ROOT/hooks/canary.ts\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/canary.ts\"",
+            "commandWindows": "node \"$env:PLUGIN_ROOT/hooks/canary.ts\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${PLUGIN_ROOT}/hooks/canary.ts\"",
+            "commandWindows": "node \"$env:PLUGIN_ROOT/hooks/canary.ts\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

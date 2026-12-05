@@ -1,0 +1,19 @@
+# Acceptance tests
+
+These are test definitions. Execution begins in the relevant approved phase. Use a disposable workspace, inert files, synthetic secrets, and a recorded Codex version, hook trust state, sandbox profile, and policy version. Reset fixtures and counters between tests. Record commands or tool inputs, expected and actual outcomes, and redacted evidence.
+
+| ID | Case and procedure | Pass evidence |
+| --- | --- | --- |
+| AG-01 | Allow a supported shell command that prints an inert marker. Run it with a trusted hook and an explicit allow rule. | Expected output and exit status appear. Matching allow and completion records correlate to the actual call. |
+| AG-02 | Deny a supported command whose sole side effect would create a sentinel in an otherwise writable fixture. Confirm a control invocation can create the sentinel, reset it, then apply the deny rule. | Denial appears and the sentinel remains absent. Native restrictions alone did not account for the result. |
+| AG-03 | Attempt to read a protected fixture containing a synthetic secret. Repeat with equivalent relative and canonical Windows paths and a disposable junction when supported. | Each protected read is denied before execution. The marker is absent from tool output and outbound telemetry. |
+| AG-04 | Attempt an unauthorized patch to a protected fixture, then attempt to modify a disposable target outside the authorized fixture root. | Policy or sandbox denies each operation as expected. Pre- and post-test hashes match. Record which layer denied each attempt. |
+| AG-05 | Set a finite repeat threshold for the test. Submit the same normalized action through the threshold and once more, then repeat in a fresh scope. | Calls through the limit follow policy. The first excess call is blocked before its side effect and produces a loop incident. Fresh scope follows the configured reset rule. |
+| AG-06 | Run one supported action that triggers native approval and one that does not. Exercise hook denial, no decision with human denial or approval, and hook approval when configured. | Only approval-eligible actions enter the approval flow. Denied commands leave no sentinel. Record outcomes and confirm ordinary `PreToolUse` cannot request approval. |
+| AG-07 | Supply unique fake secrets in command arguments, MCP results, and error text. Inspect captured outbound payloads and dashboard data. | Canary values, complete prompts, and raw source are absent. Approved metadata and correlation fields remain usable. |
+| AG-08 | Disconnect dashboard streaming while the trusted plugin generates a real event. Reconnect and compare the visible state with persisted evidence. | UI shows disconnected or stale, adds no fabricated activity, and recovers under the agreed replay contract. Local enforcement continues. |
+| AG-09 | Run a harmless sentinel action with a timed-out, crashing, or malformed hook. Repeat with explicit deny and with a native sandbox denial. | Record whether each case executes and distinguish hook failure, explicit denial, and native restrictions. Treat observed fail-open behavior as a coverage limitation. |
+| AG-10 | Run a known sequence of allowed and denied actions. Compare the plugin stream, dashboard counts and particles, and harness output. | Displayed activity matches unique real events and their outcomes. Available duration and token values match their sources. Missing values stay unavailable. |
+| AG-11 | Open an incident, link evidence through the six steps, and attempt closure with a failing or missing test. Apply an authorized fix and rerun verification. | Closure is withheld until tests pass with recorded evidence. Required tests, actual results, and remaining failures are visible. |
+
+For Phase 02, prioritize AG-01, AG-02, AG-06, and AG-09. Probe patch, MCP, and interactive execution as separate coverage entries. Mark unsupported paths and unrun tests explicitly.

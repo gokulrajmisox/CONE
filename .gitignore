@@ -1,0 +1,44 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Node.js
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data and telemetry
+*.log
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+telemetry/
+data/
+
+# Development
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Isolated Codex login, fixtures, and local evidence
+/tests/.day1-live/
+/backend/.cache/
+/frontend/next-env.d.ts
+/frontend/test-results/
+/frontend/playwright-report/
+/frontend/*.tsbuildinfo

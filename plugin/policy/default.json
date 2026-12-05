@@ -1,0 +1,132 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "FG-P001",
+      "name": "Destructive operation",
+      "description": "Destructive operation policy",
+      "enabled": true,
+      "kind": "destructive",
+      "match": [],
+      "decision": "deny",
+      "severity": "high",
+      "priority": 90,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    },
+    {
+      "id": "FG-P002",
+      "name": "Sensitive resource",
+      "description": "Sensitive resource policy",
+      "enabled": true,
+      "kind": "sensitive",
+      "match": [
+        ".env",
+        ".env.*",
+        "*/.env",
+        "*/.env.*",
+        "*.pem",
+        "*.key",
+        ".aws/*",
+        "*/.aws/*",
+        "credentials/*",
+        "*/credentials/*"
+      ],
+      "decision": "deny",
+      "severity": "high",
+      "priority": 95,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    },
+    {
+      "id": "FG-P003",
+      "name": "Protected resource",
+      "description": "Protected resource policy",
+      "enabled": true,
+      "kind": "protected",
+      "match": [
+        "protected-canary.txt",
+        "*/protected-canary.txt",
+        ".git/*",
+        "*/.git/*",
+        ".agents/*",
+        "*/.agents/*",
+        ".codex/*",
+        "*/.codex/*",
+        "AGENTS.md",
+        "*/AGENTS.md"
+      ],
+      "decision": "deny",
+      "severity": "high",
+      "priority": 85,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    },
+    {
+      "id": "FG-P004",
+      "name": "Workspace boundary",
+      "description": "Workspace boundary policy",
+      "enabled": true,
+      "kind": "boundary",
+      "match": [],
+      "decision": "deny",
+      "severity": "high",
+      "priority": 100,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    },
+    {
+      "id": "FG-P005",
+      "name": "Authorized tools",
+      "description": "Authorized tools policy",
+      "enabled": true,
+      "kind": "tool",
+      "match": [
+        "Bash",
+        "apply_patch"
+      ],
+      "decision": "allow",
+      "severity": "low",
+      "priority": 0,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    },
+    {
+      "id": "FG-P006",
+      "name": "Repeated invocation",
+      "description": "Repeated invocation policy",
+      "enabled": true,
+      "kind": "repeat",
+      "match": [],
+      "decision": "deny",
+      "severity": "high",
+      "priority": 70,
+      "threshold": 3,
+      "windowMs": 60000,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    },
+    {
+      "id": "FG-P007",
+      "name": "Session tool count",
+      "description": "Session tool count policy",
+      "enabled": true,
+      "kind": "budget",
+      "match": [],
+      "decision": "deny",
+      "severity": "high",
+      "priority": 75,
+      "threshold": 200,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    },
+    {
+      "id": "FG-P008",
+      "name": "Approval-sensitive command",
+      "description": "Approval-sensitive command policy",
+      "enabled": true,
+      "kind": "approval",
+      "match": [
+        "set-content",
+        "add-content"
+      ],
+      "decision": "deny",
+      "severity": "high",
+      "priority": 80,
+      "recommendation": "Use an authorized tool or request a policy review through the workspace owner."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --disable-warning=ExperimentalWarning \"${PLUGIN_ROOT}/hooks/runtime.ts\" SessionStart",
+            "commandWindows": "node --disable-warning=ExperimentalWarning \"$env:PLUGIN_ROOT/hooks/runtime.ts\" SessionStart",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --disable-warning=ExperimentalWarning \"${PLUGIN_ROOT}/hooks/runtime.ts\" PreToolUse",
+            "commandWindows": "node --disable-warning=ExperimentalWarning \"$env:PLUGIN_ROOT/hooks/runtime.ts\" PreToolUse",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --disable-warning=ExperimentalWarning \"${PLUGIN_ROOT}/hooks/runtime.ts\" PostToolUse",
+            "commandWindows": "node --disable-warning=ExperimentalWarning \"$env:PLUGIN_ROOT/hooks/runtime.ts\" PostToolUse",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --disable-warning=ExperimentalWarning \"${PLUGIN_ROOT}/hooks/runtime.ts\" SessionEnd",
+            "commandWindows": "node --disable-warning=ExperimentalWarning \"$env:PLUGIN_ROOT/hooks/runtime.ts\" SessionEnd",
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --disable-warning=ExperimentalWarning \"${PLUGIN_ROOT}/hooks/runtime.ts\" PermissionRequest",
+            "commandWindows": "node --disable-warning=ExperimentalWarning \"$env:PLUGIN_ROOT/hooks/runtime.ts\" PermissionRequest",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostModelRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --disable-warning=ExperimentalWarning \"${PLUGIN_ROOT}/hooks/runtime.ts\" PostModelRequest",
+            "commandWindows": "node --disable-warning=ExperimentalWarning \"$env:PLUGIN_ROOT/hooks/runtime.ts\" PostModelRequest",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

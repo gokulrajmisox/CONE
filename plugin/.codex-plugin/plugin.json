@@ -1,0 +1,6 @@
+{
+  "name": "flowgrid-agentguard",
+  "version": "0.2.0",
+  "description": "Flowgrid AgentGuard local runtime governance",
+  "hooks": "./hooks/runtime.json"
+}
