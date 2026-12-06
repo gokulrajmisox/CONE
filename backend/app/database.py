@@ -113,6 +113,21 @@ Index("ix_audit_workspace_created", audits.c.workspace_id, audits.c.created_at)
 Index("ix_stream_retention", stream.c.created_at)
 
 
+def ssl_context(mode, root_cert=None):
+    """Build an asyncpg SSL setting honoring libpq disable/require/verify-ca/verify-full semantics."""
+    if mode == "disable":
+        return False
+    if mode == "require" and not root_cert:
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        return ctx
+    ctx = ssl.create_default_context(cafile=root_cert)
+    if mode in {"require", "verify-ca"}:
+        ctx.check_hostname = False
+    return ctx
+
+
 def engine_for(dsn, pool=5, overflow=5, *, migration=False):
     url = make_url(dsn)
     if url.drivername not in {"postgres", "postgresql", "postgresql+asyncpg"} or not url.host:
@@ -121,15 +136,18 @@ def engine_for(dsn, pool=5, overflow=5, *, migration=False):
     mode = url.query.get("sslmode", "verify-full")
     if mode == "disable" and url.host not in {"127.0.0.1", "::1", "localhost"}:
         raise ValueError("TLS is required for remote PostgreSQL")
-    if mode not in {"disable", "require", "verify-full"}:
+    if mode not in {"disable", "require", "verify-ca", "verify-full"}:
         raise ValueError("Unsupported PostgreSQL TLS mode")
-    url = url.difference_update_query(["sslmode", "channel_binding"])
+    root_cert = url.query.get("sslrootcert")
+    if root_cert is not None and mode == "disable":
+        raise ValueError("sslrootcert cannot be combined with sslmode=disable")
+    url = url.difference_update_query(["sslmode", "sslrootcert", "channel_binding"])
     if url.query:
         raise ValueError("Unsupported PostgreSQL URL options")
-    pooled = "-pooler." in url.host
+    pooled = "-pooler." in url.host or url.port == 6543
     if pooled and migration:
-        raise ValueError("Migrations require a direct PostgreSQL endpoint")
-    options = {"ssl": False if mode == "disable" else ssl.create_default_context(), "timeout": 10}
+        raise ValueError("Migrations require a direct or session-mode PostgreSQL endpoint")
+    options = {"ssl": ssl_context(mode, root_cert), "timeout": 20}
     if pooled:
         options.update(statement_cache_size=0, prepared_statement_cache_size=0)
     pooling = {"poolclass": NullPool} if (migration or pooled) else {

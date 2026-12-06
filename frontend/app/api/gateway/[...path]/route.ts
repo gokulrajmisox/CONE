@@ -34,7 +34,7 @@ async function proxy(req:NextRequest,params:Promise<{path:string[]}>){
   if(stream&&cursor&&/^\d{1,19}$/.test(cursor))headers.set("last-event-id",cursor);
   if(method!=="GET")headers.set("content-type","application/json");
   const upstream=await fetch(target,{headers,method,body:method==="GET"?undefined:await body(req,256*1024),
-   cache:"no-store",redirect:"error",signal:stream?req.signal:AbortSignal.any([req.signal,AbortSignal.timeout(6500)])});
+   cache:"no-store",redirect:"error",signal:stream?req.signal:AbortSignal.any([req.signal,AbortSignal.timeout(15000)])});
   if(!upstream.ok){await upstream.body?.cancel();return error(upstream.status);}
   return new NextResponse(stream&&upstream.body?cleanDisconnect(upstream.body):upstream.body,{status:upstream.status,headers:{"Content-Type":stream?"text/event-stream":"application/json","Cache-Control":"no-store","X-Accel-Buffering":"no"}});
  }catch(cause){return error(cause instanceof RangeError?413:503);}

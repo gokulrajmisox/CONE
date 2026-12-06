@@ -66,6 +66,6 @@ Tests ran on Windows with Python 3.14.3, Node 24, a single Uvicorn worker, and d
 | Duplicate logical records | Zero in the eight-way concurrent retry case. |
 | Local policy network calls | Zero by design. The separate process handles network activity. |
 
-The workload excludes Neon RTT, TLS overhead, and cloud cold starts. The local throughput and SSE measurements are summarized in the [Phase 2A report](DAY_2_BACKEND_REPORT.md). SSE timing from HTTP acknowledgment to receipt is a proxy for committed delivery. It is not a direct database commit timestamp.
+The workload excludes Neon RTT, TLS overhead, and cloud cold starts. The local throughput and SSE measurements are summarized in the [Phase 2A report](archive/DAY_2_BACKEND_REPORT.md). SSE timing from HTTP acknowledgment to receipt is a proxy for committed delivery. It is not a direct database commit timestamp.
 
 Reproduce by migrating a disposable PostgreSQL database, setting `FLOWGRID_TEST_DATABASE=1` and `FLOWGRID_PERFORMANCE=1`, then running `python -m pytest -q -s -k fifty_agent` from `backend/`. Thin loops, workspace contention, and sustained retention behavior remain performance work before distributed deployment.

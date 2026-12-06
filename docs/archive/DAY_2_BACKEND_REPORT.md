@@ -1,6 +1,6 @@
 # Day 2 Phase A backend report
 
-Phase 2A.1 supersedes the original loopback latency result below. Its two optimized workload runs measured 163.2 ms and 114.0 ms ingestion p95, against a re-profiled baseline of 453.3 ms p95. All 13 backend tests and 26 Day 1 tests passed, including the live native outbox recovery and the commit-order regression. The [performance report](PERFORMANCE_REPORT.md) records stage measurements and limits. REST and SSE contracts remain available to the future frontend. Neon and Docker verification remain open.
+Phase 2A.1 supersedes the original loopback latency result below. Its two optimized workload runs measured 163.2 ms and 114.0 ms ingestion p95, against a re-profiled baseline of 453.3 ms p95. All 13 backend tests and 26 Day 1 tests passed, including the live native outbox recovery and the commit-order regression. The [performance report](../PERFORMANCE_REPORT.md) records stage measurements and limits. REST and SSE contracts remain available to the future frontend. Neon and Docker verification remain open.
 
 ## Scope and implementation
 
@@ -24,13 +24,13 @@ Both actual native SQLite outboxes were present before delivery. An attempted up
 
 ## Verification and performance
 
-The 26 Day 1 tests passed before and after the outbox change. Ruff passed and all 12 backend tests passed with the real local database, Uvicorn, the fresh native fixture, and the 50-agent workload. Pytest reported one Starlette TestClient dependency deprecation. Local policy p95 was 0.846 ms. Ingestion p95 was 763.0 ms at 152.3 events/s. SSE acknowledgment-to-arrival p95 was 253.3 ms. See the [performance report](PERFORMANCE_REPORT.md) for methods and limits.
+The 26 Day 1 tests passed before and after the outbox change. Ruff passed and all 12 backend tests passed with the real local database, Uvicorn, the fresh native fixture, and the 50-agent workload. Pytest reported one Starlette TestClient dependency deprecation. Local policy p95 was 0.846 ms. Ingestion p95 was 763.0 ms at 152.3 events/s. SSE acknowledgment-to-arrival p95 was 253.3 ms. See the [performance report](../PERFORMANCE_REPORT.md) for methods and limits.
 
 ## Files, startup, and handoff
 
 - `backend/app/` contains the FastAPI application, routes, schemas, SQLAlchemy model, services, administration, and uploader. The migration revisions, pinned dependencies, Docker configuration, and tests are under `backend/`.
 - `plugin/hooks/store.ts` prioritizes retention of critical undelivered events and tracks ordinary drops. The plugin decision path continues without a network client.
-- `README.md`, `.github/workflows/backend.yml`, and backend documentation describe setup, checks, and integration. See [startup commands](../README.md#phase-2a-backend), [endpoint and authentication details](API_CONTRACT.md), [database setup](DATABASE_SCHEMA.md), and the [frontend stream contract](REALTIME_PROTOCOL.md).
+- `README.md`, CI workflows under `.github/workflows/`, and backend documentation describe setup, checks, and integration. See [startup commands](../../README.md), [endpoint and authentication details](../API_CONTRACT.md), [database setup](../DATABASE_SCHEMA.md), and the [frontend stream contract](../REALTIME_PROTOCOL.md).
 - Day 1 baseline `a9e4c35` is preserved. Backend implementation and verification are in `1b7868e`.
 
 ## Remaining limitations

@@ -1,10 +1,10 @@
 # Day 1 traceability
 
-Phase 2B coverage is recorded in the [frontend report](DAY_2_FRONTEND_REPORT.md) and [frontend tests](../frontend/tests/dashboard.spec.ts).
+Phase 2B coverage is recorded in the [frontend report](archive/DAY_2_FRONTEND_REPORT.md) and [frontend tests](../frontend/tests/dashboard.spec.ts).
 
 | Task | Implementation | Verification evidence |
 | --- | --- | --- |
-| T01 Knowledge base | [Repository instructions](../AGENTS.md), [requirements](PRODUCT_REQUIREMENTS.md), [report](DAY_1_REPORT.md) | Existing design and specifications preserved. |
+| T01 Knowledge base | [Repository instructions](../AGENTS.md), [requirements](PRODUCT_REQUIREMENTS.md), [report](archive/DAY_1_REPORT.md) | Existing design and specifications preserved. |
 | T02 Native integration | [Plugin manifest](../plugin/.codex-plugin/plugin.json), [hook definitions](../plugin/hooks/runtime.json), [Codex adapter](../plugin/hooks/runtime.ts) | Six trusted registrations. Native start, pre-tool, post-tool, end, and model telemetry observed in the live gate. Permission input tested directly. |
 | T03 Live enforcement | [Canary runner](../tests/live_canary.py) | Allowed edit, denied protected edit, and same-target native sandbox control. File hashes and correlated IDs in the report. |
 | T04 Policies | [Engine](../plugin/hooks/policy.ts), [defaults](../plugin/policy/default.json) | Policy validation, deny precedence, shell grammar, sensitive paths, boundaries, junctions, and tool authorization. |
@@ -22,7 +22,7 @@ Phase 2B coverage is recorded in the [frontend report](DAY_2_FRONTEND_REPORT.md)
 | Enrollment, sessions, policy, incidents and analytics | [Routes](../backend/app/routes.py), [scoped authentication](../backend/app/main.py), [API contract](API_CONTRACT.md) |
 | Redacted idempotent ingestion and offline retry | [Ingestion transaction](../backend/app/services.py), [outbox uploader](../backend/app/uploader.py), and actual native-to-PostgreSQL check |
 | Authorized stream and replay | [Runtime stream](../backend/app/routes.py), [realtime protocol](REALTIME_PROTOCOL.md), and authenticated delivery, replay and isolation tests |
-| Readiness and performance | [Backend tests](../backend/tests/test_backend.py), [performance report](PERFORMANCE_REPORT.md), [Phase 2A report](DAY_2_BACKEND_REPORT.md) |
+| Readiness and performance | [Backend tests](../backend/tests/test_backend.py), [performance report](PERFORMANCE_REPORT.md), [Phase 2A report](archive/DAY_2_BACKEND_REPORT.md) |
 
 ## Day 2 Phase C
 
@@ -32,7 +32,7 @@ Phase 2B coverage is recorded in the [frontend report](DAY_2_FRONTEND_REPORT.md)
 | Browser and orbital performance | [Browser regression](../frontend/tests/dashboard.spec.ts), [SSE refresh](../frontend/lib/live.ts), [performance report](FRONTEND_PERFORMANCE.md) |
 | Native enforcement | [Phase 2C canaries](../tests/native_phase2c.py), [enforcement coverage](ENFORCEMENT_COVERAGE.md) |
 | Resolution and policy activation | [Backend integration tests](../backend/tests/test_phase2c.py), [policy synchronizer](../backend/app/uploader.py), [baseline policy](../plugin/hooks/runtime.ts) |
-| Security, recovery and benchmark | [Security audit](SECURITY_AUDIT.md), [integration report](DAY_2_INTEGRATION_REPORT.md), [backend tests](../backend/tests/test_backend.py) |
+| Security, recovery and benchmark | [Security audit](SECURITY_AUDIT.md), [integration report](archive/DAY_2_INTEGRATION_REPORT.md), [backend tests](../backend/tests/test_backend.py) |
 
 ## Day 2 Phase D
 

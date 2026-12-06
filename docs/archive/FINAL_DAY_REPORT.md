@@ -8,4 +8,4 @@ The frontend production build, ESLint, two frontend unit tests, 27 plugin tests 
 
 The new calculator, average-debug and standalone remediation prompts were not run individually. Protected verification used the existing baseline canary protection. Animation changes were deferred. GitHub's authentication check failed and Neon, Docker engine and external deployment were not verified in this run.
 
-[Ordinary edit](screenshots/final-day-results.png) · [Protected denial](screenshots/final-day-blocked.png) · [Reconnect](screenshots/final-day-reconnect.png)
+[Ordinary edit](../screenshots/final-day-results.png) · [Protected denial](../screenshots/final-day-blocked.png) · [Reconnect](../screenshots/final-day-reconnect.png)

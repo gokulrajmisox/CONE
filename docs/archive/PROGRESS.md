@@ -7,12 +7,12 @@
 
 ## Phase 2D
 
-- Verified that Agent Lab restores the same persisted installation after refresh, navigation, workspace switch, backend restart and uploader reconnect. See the [persistence report](AGENT_CONNECTION_PERSISTENCE.md).
+- Verified that Agent Lab restores the same persisted installation after refresh, navigation, workspace switch, backend restart and uploader reconnect. See the [persistence report](../AGENT_CONNECTION_PERSISTENCE.md).
 
-- Fixed Connect Agent to enroll through the existing administrator-only API and select the installation. Verified actual uploader heartbeat and native task telemetry through the refreshed [connection workflow](AGENT_CONNECTION_REPORT.md).
+- Fixed Connect Agent to enroll through the existing administrator-only API and select the installation. Verified actual uploader heartbeat and native task telemetry through the refreshed [connection workflow](../AGENT_CONNECTION_REPORT.md).
 
-- Added local-review task preparation, installation-scoped session correlation, and the Agent Lab evidence view. Migration 0004 passed schema validation. See the [Agent Lab guide](AGENT_LAB_USER_GUIDE.md).
-- Verified actual native allow and deny outcomes through the browser and confirmed the shared Orbit counts. See the [Agent Lab test report](AGENT_LAB_TEST_REPORT.md) for measured results and remaining checks.
+- Added local-review task preparation, installation-scoped session correlation, and the Agent Lab evidence view. Migration 0004 passed schema validation. See the [Agent Lab guide](../AGENT_LAB_USER_GUIDE.md).
+- Verified actual native allow and deny outcomes through the browser and confirmed the shared Orbit counts. See the [Agent Lab test report](../AGENT_LAB_TEST_REPORT.md) for measured results and remaining checks.
 
 ## Phase 2C
 
@@ -31,7 +31,7 @@
 - Profiled the 50-agent workload and found workspace publication contention and connection acquisition were the main sources of tail latency.
 - Moved event writes and projections ahead of the workspace lock, combined cursor and SSE writes, and warmed the bounded direct connection pool. Commit durability stayed enabled.
 - Repeated the native Windows MXC gate. The ordinary patch changed its fixture, the protected hash remained unchanged, and the sandbox-only control wrote the same protected basename.
-- The profiled optimized run met the local 200 ms p95 ingestion target. See the [performance report](PERFORMANCE_REPORT.md) for the comparison, cloud limits, and regression coverage.
+- The profiled optimized run met the local 200 ms p95 ingestion target. See the [performance report](../PERFORMANCE_REPORT.md) for the comparison, cloud limits, and regression coverage.
 
 ## 2026-12-03
 
@@ -48,7 +48,7 @@
 
 ## 2026-12-01
 
-- Phase 00 reviewed. Installed tooling and documented Codex contracts are captured in [Technical preflight](TECHNICAL_PREFLIGHT.md).
+- Phase 00 reviewed. Installed tooling and documented Codex contracts are captured in [Technical preflight](../TECHNICAL_PREFLIGHT.md).
 - Phase 01 knowledge base and repository instructions are complete. The dashboard reference is present at `references/dashboard-reference.webp`.
 - Preflight and knowledge base completed. The initial canary checkpoint is `27e0718`.
 

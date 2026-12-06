@@ -1,17 +1,32 @@
 .orbit-stage {
   position: relative;
   isolation: isolate;
+  perspective: 960px;
 }
 
 .orbit-stage .orbit-ring {
   position: absolute;
   left: 50%;
   top: 50%;
-  border: 1.5px solid rgb(120 110 190 / 22%);
+  border: 1px solid rgba(185, 167, 240, 0.48);
   border-radius: 50%;
   pointer-events: none;
-  transform: translate(-50%, -50%);
-  animation: orbit-rotate var(--ring-speed) linear infinite var(--ring-dir, normal);
+  background: radial-gradient(ellipse at center, transparent 64%, rgba(252, 252, 254, 0.36) 100%);
+  box-shadow:
+    0 0 28px rgba(252, 252, 254, 0.8) inset,
+    0 1px 0 rgba(30, 32, 31, 0.04);
+  transform: translate(-50%, -50%) rotateX(18deg);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.orbit-stage[data-pulse="blocked"] .orbit-ring--1 {
+  border-color: rgba(225, 29, 72, 0.45);
+  box-shadow: 0 0 28px rgba(225, 29, 72, 0.16) inset, 0 0 22px rgba(225, 29, 72, 0.12);
+}
+
+.orbit-stage[data-pulse="allowed"] .orbit-ring--2 {
+  border-color: rgba(5, 150, 105, 0.42);
+  box-shadow: 0 0 24px rgba(5, 150, 105, 0.14) inset, 0 0 18px rgba(5, 150, 105, 0.1);
 }
 
 .orbit-ring--1 { width: 86%; height: 62%; --ring-speed: 70s; }
@@ -33,11 +48,13 @@
   pointer-events: none;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 30% 25%, #fffd 0, #fff6 10%, transparent 24%),
-    radial-gradient(circle at 70% 80%, #0002, transparent 55%),
-    conic-gradient(var(--orb), color-mix(in srgb, var(--orb) 76%, var(--ink)), var(--orb));
-  box-shadow: inset -10px -14px 24px #0002, 0 14px 28px color-mix(in srgb, var(--ink) 25%, transparent);
-  animation: orb-spin var(--spin) linear var(--delay) infinite;
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.96) 0, rgba(255, 255, 255, 0.56) 16%, transparent 32%),
+    radial-gradient(circle at 72% 82%, rgba(30, 32, 31, 0.08) 0, transparent 58%),
+    conic-gradient(var(--orb), color-mix(in oklab, var(--orb) 76%, #fcfcfe), var(--orb));
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+    inset -8px -12px 20px rgba(30, 32, 31, 0.08),
+    0 12px 28px rgba(30, 32, 31, 0.1);
 }
 
 .orbit-stage .orb__content {
@@ -50,11 +67,16 @@
   border: none;
   box-shadow: none;
   scale: none;
+  animation-name: none;
+}
+
+.orbit-stage .orb__label {
+  animation-name: none;
 }
 
 .orbit-stage .orb--core {
-  --orb: #b8abfe;
-  --ink: #493a9c;
+  --orb: #e9e2fc;
+  --ink: #1e201f;
   z-index: 1;
   background: none;
   box-shadow: none;
@@ -66,12 +88,13 @@
   grid-area: auto;
 }
 
-@keyframes orbit-rotate {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@keyframes orb-spin {
-  to { transform: rotate(360deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-stage .orbit-ring {
+    animation: orbit-rotate var(--ring-speed) linear infinite var(--ring-dir, normal);
+  }
+  .orbit-stage .orb__sphere {
+    animation: orb-spin var(--spin) linear var(--delay) infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,4 +102,12 @@
   .orbit-stage .orb__sphere {
     animation: none;
   }
+}
+
+@keyframes orbit-rotate {
+  to { transform: translate(-50%, -50%) rotateX(18deg) rotate(360deg); }
+}
+
+@keyframes orb-spin {
+  to { transform: rotate(360deg); }
 }

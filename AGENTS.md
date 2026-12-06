@@ -1,6 +1,6 @@
 # Flowgrid AgentGuard repository instructions
 
-Work inside this repository. Read the [current status](docs/PROGRESS.md), [phase gates](docs/DEVELOPMENT_PHASES.md), and [decision log](docs/DECISIONS.md) before starting work.
+Work inside this repository. Read the [current status](docs/archive/PROGRESS.md), [phase gates](docs/DEVELOPMENT_PHASES.md), and [decision log](docs/DECISIONS.md) before starting work.
 
 - Obtain approval for the relevant phase before implementing features. Day 2 Phase A authorizes backend and uploader work. Preserve the verified native plugin design and keep frontend work in its separately approved phase.
 - Keep the three-day MVP focused on verified Codex paths. Record blockers as soon as they are discovered. Record implementation and test progress only when supported by evidence.

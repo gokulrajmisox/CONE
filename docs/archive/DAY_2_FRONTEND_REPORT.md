@@ -10,7 +10,7 @@ The dashboard implements the approved light orbital concept with original Flowgr
 | Incidents | Scoped evidence, six-step workflow, accepted test evidence and recorded failures |
 | Analytics | Persisted totals, severity, tool categories, connection health, and available token and latency measurements |
 
-The [README startup instructions](../README.md#phase-2b-dashboard) and [API integration notes](FRONTEND_API_INTEGRATION.md) describe the environment and Phase 2C handoff. The approved design reference remains unchanged. No external deployment was performed.
+The [README startup instructions](../../README.md) and [API integration notes](../FRONTEND_API_INTEGRATION.md) describe the environment and Phase 2C handoff. The approved design reference remains unchanged. No external deployment was performed.
 
 ## Verification
 
@@ -22,11 +22,11 @@ The desktop Edge run measured 117 ms navigation DOM interactive, 612,755 encoded
 
 ## Screenshots
 
-- [Desktop command center](screenshots/command-center.png)
-- [Mobile command center without WebGL](screenshots/mobile.png)
-- [Incident evidence and six-stage workflow](screenshots/incident.png)
-- [Policy management and rejected acknowledgment](screenshots/policies.png)
-- [Backend disconnected with preserved stale data](screenshots/disconnected.png)
+- [Desktop command center](../screenshots/command-center.png)
+- [Mobile command center without WebGL](../screenshots/mobile.png)
+- [Incident evidence and six-stage workflow](../screenshots/incident.png)
+- [Policy management and rejected acknowledgment](../screenshots/policies.png)
+- [Backend disconnected with preserved stale data](../screenshots/disconnected.png)
 
 ## Remaining constraints
 

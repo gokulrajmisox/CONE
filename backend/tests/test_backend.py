@@ -75,12 +75,49 @@ def test_compatibility_and_strict_input(monkeypatch):
         integer("DB_POOL_SIZE", 5, 1, 50)
     with pytest.raises(ValueError):
         d.engine_for("postgresql://user:placeholder@example.test/database?sslmode=disable")
+    with pytest.raises(ValueError):
+        d.engine_for("postgresql://user:placeholder@localhost/database?sslmode=disable&sslrootcert=/tmp/ca.crt")
+    with pytest.raises(ValueError):
+        d.engine_for(
+            "postgresql://postgres.ref:placeholder@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?sslmode=require",
+            migration=True,
+        )
     with pytest.raises(ValidationError):
         Event.model_validate(event(rawPrompt="synthetic-secret"))
     with pytest.raises(ValidationError):
         Event.model_validate(event(timestamp="2026-12-03"))
     with pytest.raises(ValidationError):
         Policy.model_validate(POLICY | {"rules": POLICY["rules"] * 2})
+
+
+def test_supabase_tls_and_pooler_modes():
+    import ssl
+    from sqlalchemy.pool import NullPool
+
+    assert d.ssl_context("disable") is False
+    req_ctx = d.ssl_context("require")
+    assert isinstance(req_ctx, ssl.SSLContext)
+    assert req_ctx.verify_mode == ssl.CERT_NONE and not req_ctx.check_hostname
+    full_ctx = d.ssl_context("verify-full")
+    assert full_ctx.verify_mode == ssl.CERT_REQUIRED and full_ctx.check_hostname
+
+    tx_engine = d.engine_for(
+        "postgresql://postgres.ref:placeholder@aws-0-ap-northeast-1.pooler.supabase.com:6543/postgres?sslmode=require"
+    )
+    assert isinstance(tx_engine.pool, NullPool)
+
+    sess_engine = d.engine_for(
+        "postgresql://postgres.ref:placeholder@aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require",
+        migration=True,
+    )
+    assert isinstance(sess_engine.pool, NullPool)
+
+    runtime_session_engine = d.engine_for(
+        "postgresql://postgres.ref:placeholder@aws-0-ap-northeast-1.pooler.supabase.com:5432/postgres?sslmode=require",
+        pool=3,
+        overflow=1,
+    )
+    assert runtime_session_engine.pool.size() == 3
 
 
 def test_connection_statuses():

@@ -1,14 +1,26 @@
 services:
   migrate:
     build: ../backend
+    restart: "no"
     environment:
       DATABASE_URL: ${DATABASE_URL:?Configure the authorized PostgreSQL URL}
       MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:-}
     command: ["python", "-m", "app.readiness", "--migrate"]
+    security_opt:
+      - no-new-privileges:true
   backend:
     build: ../backend
+    restart: unless-stopped
+    init: true
     environment:
       DATABASE_URL: ${DATABASE_URL:?Configure the authorized PostgreSQL URL}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+      DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-0}
+      DB_POOL_WARM: ${DB_POOL_WARM:-10}
+      HEARTBEAT_SECONDS: ${HEARTBEAT_SECONDS:-20}
+      EVENT_RETENTION_DAYS: ${EVENT_RETENTION_DAYS:-30}
+    ports: ["127.0.0.1:8000:8000"]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -17,8 +29,13 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true
   frontend:
     build: ../frontend
+    restart: unless-stopped
+    init: true
     environment:
       FLOWGRID_BACKEND_URL: http://backend:8000
       FLOWGRID_COMPOSE_NETWORK: "1"
@@ -28,7 +45,10 @@ services:
       backend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 15s
+    security_opt:
+      - no-new-privileges:true

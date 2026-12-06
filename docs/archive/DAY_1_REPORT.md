@@ -22,7 +22,7 @@ The separate native fault test installed a trusted crash fixture in the isolated
 
 | Task | Result |
 | --- | --- |
-| T01 | Knowledge base and [traceability matrix](TRACEABILITY.md) updated. |
+| T01 | Knowledge base and [traceability matrix](../TRACEABILITY.md) updated. |
 | T02 | Native plugin installed and all six events trusted in the isolated home. Five events fired in the native gate. `PermissionRequest` was verified by direct invocation only. |
 | T03 | Three native enforcement and control cases passed. |
 | T04 | Validated JSON engine implements all eight rule categories with deny precedence and versioned policy IDs. |
@@ -53,7 +53,7 @@ Neither the local path check nor the literal shell grammar covers arbitrary shel
 
 ## Validation and reproduction
 
-See [README](../README.md) for the isolated install, trust review, activation, and removal. From a prepared and authenticated fixture, run:
+See [README](../../README.md) for the isolated install, trust review, activation, and removal. From a prepared and authenticated fixture, run:
 
 ```powershell
 python tests/live_canary.py status
